@@ -1,0 +1,23 @@
+services:
+  epochler:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/backend/data
+      - ./workspaces:/app/workspaces
+    restart: unless-stopped
+
+    # GPU support: uncomment the following for NVIDIA GPU passthrough.
+    # Requires nvidia-container-toolkit installed on the host.
+    # See: https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html
+    #
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]

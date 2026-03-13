@@ -1,0 +1,44 @@
+[project]
+name = "epochler"
+version = "0.1.0"
+description = "Autonomous ML research agent"
+readme = "README.md"
+license = "LicenseRef-BSL-1.1"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "websockets>=14.0",
+    "pydantic>=2.0",
+    "pydantic-settings>=2.6",
+    "python-dotenv>=1.0",
+    "python-jose[cryptography]>=3.3",
+    "passlib[bcrypt]>=1.7",
+    "anthropic>=0.40",
+    "google-genai>=1.0",
+    "aiofiles>=24.0",
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "ruff",
+    "build",
+    "twine",
+]
+
+[project.scripts]
+epochler = "epochler.cli:main"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["epochler*"]
+
+[tool.setuptools.package-data]
+epochler = ["static/**/*"]
